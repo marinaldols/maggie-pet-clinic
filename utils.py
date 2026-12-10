@@ -15,7 +15,7 @@ import unicodedata
 # CONSTANTES GLOBAIS E INTERNACIONALIZAÇÃO (i18n)
 # ==============================================================================
 
-AUTOR_EXIBICAO: str = "Marinaldo Souza | github.com/marinaldols"
+AUTOR_EXIBICAO: str = "github.com/marinaldols"
 
 TECLAS_NAVEGACAO: set[str] = {
     "BackSpace",
@@ -70,6 +70,7 @@ TEXTOS: dict[str, dict[str, str]] = {
         "report": "Relatório",
         "delete": "Modificar/Excluir",
         "settings": "Ajustes",
+        "dedication": "Dedicatória",
         "logged_as": "Logado como",
         "edit_mode": "Modo de Edição ativo: Pet",
         "save": "Salvar e Continuar",
@@ -136,6 +137,7 @@ TEXTOS: dict[str, dict[str, str]] = {
         "report": "Report",
         "delete": "Modify/Delete",
         "settings": "Settings",
+        "dedication": "Dedication",
         "logged_as": "Logged in as",
         "edit_mode": "Edit Mode active: Pet",
         "save": "Save & Continue",

@@ -13,11 +13,12 @@ Arquitetura e Recursos Principais:
     - Relatórios Clínicos: visualização consolidada de todos os pets do tutor
       e exportação em PDF via ``fpdf2``.
     - Interface Gráfica: Tkinter/ttk em múltiplas abas, máscaras dinâmicas em
-      tempo real, tema claro/escuro e internacionalização (PT-BR / EN-US).
+      tempo real, tema claro/escuro, internacionalização (PT-BR / EN-US) e
+      aba de dedicatória com imagem.
 
 Requisitos:
     - Python 3.12+
-    - fpdf2 (``pip install fpdf2``)
+    - fpdf2 e pillow (``pip install fpdf2 pillow``)
 
 Autor:
     Marinaldo Laranjeira de Souza (https://github.com/marinaldols)
@@ -31,11 +32,13 @@ from pathlib import Path
 import random
 import sqlite3
 import string
+import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 from typing import Any
 
 from fpdf import FPDF
+from PIL import Image, ImageTk
 
 from database import BancoDados
 from utils import (
@@ -71,6 +74,7 @@ class AppPet:
         self.usuario_logado: str | None = None
         self.relatorio_dados: dict[str, Any] | None = None
         self.db: BancoDados | None = None
+        self._img_dedicatoria: ImageTk.PhotoImage | None = None
 
         self._i18n_widgets: list[tuple[Any, str]] = []
         self._i18n_trees: list[tuple[ttk.Treeview, tuple[tuple[str, str], ...]]] = []
@@ -241,7 +245,14 @@ class AppPet:
         self.notebook.pack(expand=True, fill="both", padx=10, pady=5)
 
         self.abas: dict[str, ttk.Frame] = {}
-        for key in ("cadastro", "search", "report", "delete", "settings"):
+        for key in (
+            "cadastro",
+            "search",
+            "report",
+            "delete",
+            "settings",
+            "dedication",
+        ):
             frame = ttk.Frame(self.notebook)
             self.abas[key] = frame
             self.notebook.add(frame, text=self._t(key))
@@ -281,6 +292,7 @@ class AppPet:
         self.construir_aba_relatorio()
         self.construir_aba_exclusao()
         self.construir_aba_ajustes()
+        self.construir_aba_dedicatoria()
 
         self.aplicar_tema()
 
@@ -1349,6 +1361,43 @@ class AppPet:
             ),
             "theme_dark",
         ).pack()
+
+    # --------------------------------------------------------------------------
+    # Aba 9: Dedicatória (Visível para ADM e OPER)
+    # --------------------------------------------------------------------------
+
+    def _localizar_imagem_dedicatoria(self) -> Path | None:
+        """Localiza a imagem da dedicatória na pasta ``assets/`` do projeto."""
+        nome_arquivo = "Maggie - Dedicatória.png"
+        base_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+        candidatos = (
+            base_dir / "assets" / nome_arquivo,
+            base_dir / nome_arquivo,
+        )
+        for caminho in candidatos:
+            if caminho.exists():
+                return caminho
+        return None
+
+    def construir_aba_dedicatoria(self) -> None:
+        """Exibe a imagem da dedicatória redimensionada e centralizada na aba."""
+        f = self.abas["dedication"]
+        caminho_img = self._localizar_imagem_dedicatoria()
+
+        if not caminho_img:
+            ttk.Label(
+                f,
+                text="Imagem da dedicatória não encontrada.\n"
+                "Coloque 'Maggie - Dedicatória.png' na pasta 'assets/' do projeto.",
+                justify="center",
+            ).pack(expand=True)
+            return
+
+        with Image.open(caminho_img) as img:
+            img.thumbnail((760, 540), Image.Resampling.LANCZOS)
+            self._img_dedicatoria = ImageTk.PhotoImage(img)
+
+        ttk.Label(f, image=self._img_dedicatoria).pack(expand=True, padx=10, pady=10)
 
     def mudar_idioma(self) -> None:
         """Atualiza todos os textos registrados na interface para o idioma escolhido."""

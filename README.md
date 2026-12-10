@@ -4,30 +4,53 @@ Sistema desktop de CRM e prontuário clínico desenvolvido em **Python**, **Tkin
 
 ## Principais Recursos
 
-- **Controle de Acesso por Perfis (RBAC):** separação entre Administrador (`ADM`) e Operador (`OPER`), ocultando manutenção/exclusão para operadores.
+- **Controle de Acesso por Perfis (RBAC):** separação entre Administrador (`ADM`) e Operador (`OPER`), ocultando a aba de manutenção/exclusão para operadores.
 - **Segurança de Credenciais:** derivação de senhas com `PBKDF2-HMAC-SHA256`, salt aleatório por usuário e comparação em tempo constante (`hmac.compare_digest`).
 - **Persistência SQLite com Integridade Referencial:** `PRAGMA foreign_keys = ON`, transações atômicas, exclusão em cascata e função SQL Unicode customizada (`NORMALIZAR`) para impedir cadastro duplicado de pets (mesmo tutor, mesmo nome normalizado e mesma data de nascimento).
-- **Fluxo Guiado em Abas:** cadastro integrado de **Tutor → Pet → Cuidados → Vacinas**, além de **Consulta Rápida**, **Relatório Clínico em PDF** (`fpdf2`), **Manutenção/Exclusão** e **Ajustes**.
+- **Fluxo Guiado em Abas:** cadastro integrado de **Tutor → Pet → Cuidados → Vacinas**, além de **Consulta Rápida**, **Relatório Clínico em PDF** (`fpdf2`), **Manutenção/Exclusão**, **Ajustes** e **Dedicatória**.
 - **Usabilidade:** máscaras dinâmicas em tempo real (CPF, celular, CEP, data e código do pet), tema claro/escuro e suporte a idiomas (**PT-BR / EN-US**).
+
+## Telas do Sistema
+
+### Tela de Login (`ADM` / `OPER`)
+![Tela de Login](assets/tela_login.png)
+
+### Relatório Clínico e Exportação em PDF (Perfil `ADM`)
+![Relatório Clínico - Perfil ADM](assets/tela_relatorio_adm.png)
+
+### Ajustes de Idioma/Tema e Controle de Acesso (Perfil `OPER`)
+*Observe que, no perfil `OPER`, a aba **Modificar/Excluir** fica oculta automaticamente via RBAC.*
+
+![Ajustes e RBAC - Perfil OPER](assets/tela_ajustes_oper.png)
+
+## Dedicatória
+
+![Dedicatória à Maggie](assets/Maggie%20-%20Dedicat%C3%B3ria.png)
 
 ## Estrutura do Projeto
 
 ```text
 .
-├── main.py              # Ponto de entrada da aplicação
-├── app.py               # Interface gráfica Tkinter/ttk e controlador principal (AppPet)
-├── database.py          # Camada SQLite, schema DDL, autenticação e regras de persistência
-├── utils.py             # Constantes, i18n (PT-BR/EN-US), normalização, criptografia e máscaras
+├── main.py                              # Ponto de entrada da aplicação
+├── app.py                               # Interface gráfica Tkinter/ttk e controlador principal (AppPet)
+├── database.py                          # Camada SQLite, schema DDL, autenticação e regras de persistência
+├── utils.py                             # Constantes, i18n (PT-BR/EN-US), normalização, criptografia e máscaras
+├── assets/
+│   ├── Maggie - Dedicatória.png         # Imagem exibida na aba Dedicatória do aplicativo
+│   ├── tela_login.png                   # Captura da tela de login (documentação)
+│   ├── tela_relatorio_adm.png           # Captura do relatório clínico ADM (documentação)
+│   └── tela_ajustes_oper.png            # Captura de ajustes/RBAC OPER (documentação)
 ├── tests/
-│   └── test_maggie.py   # Testes unitários (unittest)
-├── requirements.txt     # Dependência externa (fpdf2)
-└── .gitignore           # Exclusões de ambiente, IDE, banco local e PDFs gerados
+│   └── test_maggie.py                   # Testes unitários (unittest)
+├── requirements.txt                     # Dependências externas (fpdf2 e pillow)
+└── .gitignore                           # Exclusões de ambiente, IDE, banco local e PDFs gerados
 ```
 
 ## Requisitos
 
 - **Python 3.12+** (com `tkinter` incluso na instalação padrão)
 - **`fpdf2>=2.7.0`**
+- **`pillow>=10.0.0`**
 
 ## Instalação e Execução
 
